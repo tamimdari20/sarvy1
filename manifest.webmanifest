@@ -1,9 +1,12 @@
 {
-  "name": "Survey Master Professional",
-  "short_name": "Survey Master",
+  "name": "Survey Data Processor",
+  "short_name": "Survey DP",
+  "description": "Survey TXT and CSV data processing tool",
+  "lang": "bn",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#f2f5f4",
-  "theme_color": "#123b35",
-  "icons": []
+  "orientation": "any",
+  "background_color": "#f4f7f6",
+  "theme_color": "#123b35"
 }

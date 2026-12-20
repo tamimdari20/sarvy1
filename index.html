@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123b35"><title>Survey Data Processor</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="brand">SD</div><div><h1>Survey Data Processor</h1><p>TXT / CSV Import · Point Processing</p></div></header>
+<main>
+<section class="panel">
+<h2>১. Survey File Import</h2>
+<p class="muted">Total Station TXT অথবা Excel CSV ফাইল নির্বাচন করুন।</p>
+<div class="filebox"><input id="file" type="file" accept=".txt,.csv,text/plain,text/csv"><button id="loadBtn">ফাইল লোড করুন</button></div>
+<div id="fileInfo" class="notice">এখনো কোনো ফাইল লোড করা হয়নি।</div>
+</section>
+<section class="panel">
+<h2>২. Processing Settings</h2>
+<div class="grid">
+<label>Point Number শুরু হবে<input id="startNo" type="number" value="1" min="0"></label>
+<label>Elevation Input Unit<select id="inUnit"><option value="m">Meter</option><option value="ft">Feet</option></select></label>
+<label>Elevation Output Unit<select id="outUnit"><option value="ft">Feet</option><option value="m">Meter</option></select></label>
+<label>Elevation Offset (output unit)<input id="offset" type="number" value="0" step="any"></label>
+</div>
+<p class="hint">Meter → Feet: × 3.28084। Offset সাধারণত 0 রাখুন। আপনার CSV নমুনায় অতিরিক্ত offset দেখা গেছে; কারণ নিশ্চিত না হওয়া পর্যন্ত সেটি স্বয়ংক্রিয়ভাবে প্রয়োগ করা হচ্ছে না।</p>
+<div class="actions"><button id="processBtn" class="primary">ডেটা প্রসেস করুন</button><button id="resetBtn" class="secondary">Reset Point Number</button></div>
+</section>
+<section class="panel" id="lineStyleSettings">
+<div class="sectionhead"><h2>৩. LINE STYLE SETTINGS</h2><button id="addCode" class="secondary">+ নতুন কোড / Layer</button></div>
+<p class="muted">প্রতিটি Survey Code-এর জন্য আলাদা রং, রেখার পুরুত্ব, রেখার ধরন এবং Layer সেট করুন। পরিবর্তনগুলো এই ডিভাইসে সংরক্ষিত থাকবে।</p>
+<div class="style-guide">
+  <span><i class="sample-line solid"></i> Continuous</span>
+  <span><i class="sample-line dashed"></i> Dashed</span>
+  <span><i class="sample-line dotted"></i> Dotted</span>
+  <span><i class="sample-line dashdot"></i> Dash-Dot</span>
+</div>
+<div id="codes"></div>
+</section>
+<section class="panel">
+<div class="sectionhead"><h2>৪. Data Preview</h2><span id="count" class="pill">0 points</span></div>
+<div class="tablewrap"><table><thead><tr><th>Point</th><th>Easting</th><th>Northing</th><th>Elevation</th><th>Code / Description</th></tr></thead><tbody id="rows"><tr><td colspan="5" class="empty">ফাইল লোড করুন।</td></tr></tbody></table></div>
+<div class="actions"><button id="csvOut" class="primary" disabled>Processed CSV Export</button><button id="dxfOut" class="secondary" disabled>Styled DXF Export</button></div>
+<p class="hint">DXF-এ Survey Code অনুযায়ী Layer, রং, Line Type ও Lineweight সেটিংস যোগ হবে। তবে Boundary/Building/Drain-এর প্রকৃত সংযোগরেখা আঁকার নিয়ম এখনো DWG নমুনা দেখে নির্ধারণ করতে হবে।</p>
+</section>
+<footer>প্রাথমিক সংস্করণ · ডেটা আপনার ডিভাইসেই প্রসেস হয়</footer>
+</main>
+<script src="app.js"></script>
+</body></html>
